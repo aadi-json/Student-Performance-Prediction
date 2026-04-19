@@ -1,10 +1,10 @@
 from flask import Flask, request, jsonify
-import pickle
+import joblib
 import numpy as np
 
 app = Flask(__name__)
 
-model = pickle.load(open("student_model.pkl", "rb"))
+model = joblib.load("student_model.pkl")
 
 @app.route("/")
 def home():
